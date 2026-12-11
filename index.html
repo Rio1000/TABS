@@ -3,7 +3,10 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover: lets env(safe-area-inset-*) report the notch /
+         Dynamic Island and home-indicator insets on iPhone (the iOS wrapper
+         sets the same value natively). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>TABS</title>
     <link rel="icon" type="image/x-icon" href="loawdgo.ico">
     <link rel="stylesheet" href="styles.css" />
@@ -41,7 +44,7 @@
             <div id="loginorsignupbox">
                 <button id="loginbutton" onclick="openLogin()">Login</button>
                 <button id="signupbutton" onclick="openSignup()">Signup</button>
-                <button id="ContinueasGuest">Continue as Guest<br /> (Nothing will be saved)</button>
+                <button id="ContinueasGuest">Continue as Guest<span class="btn-sub">Nothing will be saved</span></button>
                 <!-- Web ads live only on this sparse login/signup landing page.
                      A single responsive AdSense banner; the label is required by
                      AdSense policy. Never loaded inside the native app (AdSense
@@ -186,7 +189,7 @@
                     </div>
                     <p class="legal-consent">By continuing you agree to the
                         <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
-                    <button id="Back-btn"><</button>
+                    <button id="Back-btn" aria-label="Back" title="Back"><span class="material-icons" aria-hidden="true">chevron_left</span></button>
                 </div>
             </div>
         </div>
@@ -216,7 +219,7 @@
                     </div>
                     <p class="legal-consent">By continuing you agree to the
                         <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
-                    <button id="Back-btn2"><</button>
+                    <button id="Back-btn2" aria-label="Back" title="Back"><span class="material-icons" aria-hidden="true">chevron_left</span></button>
                 </div>
             </div>
         </div>
@@ -340,7 +343,7 @@
         <div class="modal modal-fx" id="RFModal">
             <div id="RemovefriendBox">
                 <p id="removeFriendPrompt">Remove this friend?</p>
-                <div id="Removefriend" class="AddOrCancleButtons">
+                <div id="Removefriend" class="AddOrCancleButtons confirm-row">
                     <button id="removeFriendBtn">Remove</button>
                     <button id="closeRemovefriend" class="close-btn">Cancel</button>
                 </div>
@@ -435,8 +438,8 @@
         </div>
         <div class="modal modal-fx" id="delete-account-modal">
             <div id="delete-account-box">
-                <div>
-                    <p id="delete-account-prompt">Are you sure you want to<br> delete your account?</p>
+                <p id="delete-account-prompt">Are you sure you want to delete your account?</p>
+                <div class="confirm-row">
                     <button id="delete-account-btn">Delete</button>
                     <button id="close-delete-account" class="close-btn">Cancel</button>
                 </div>
@@ -454,10 +457,10 @@
         </div>
         <div class="modal modal-fx" id="clearAccountHistoryModal">
             <div id="clearAccountHistoryBox">
-                <p>Are you sure you want to clear your account history?</p>
-                <div id="clearAccountHistoryButtons">
-                    <button id="cancelClearHistory" class="close-btn">No</button>
-                    <button id="confirmClearHistory">Yes</button>
+                <p id="clear-history-prompt">Are you sure you want to clear your account history?</p>
+                <div id="clearAccountHistoryButtons" class="confirm-row">
+                    <button id="confirmClearHistory">Clear</button>
+                    <button id="cancelClearHistory" class="close-btn">Cancel</button>
                 </div>
             </div>
         </div>
@@ -584,7 +587,7 @@
                 <p class="safety-hint">They'll be removed from your friends, and they won't be able to send you
                     friend requests, reminders or notifications. You can unblock them later from
                     Profile &rarr; Account &rarr; Blocked Users.</p>
-                <div class="safety-row">
+                <div class="safety-row confirm-row">
                     <button type="button" id="confirmBlockBtn" class="tabs-danger-btn">Block</button>
                     <button type="button" id="cancelBlockBtn">Cancel</button>
                 </div>
@@ -607,7 +610,7 @@
                     <input type="checkbox" id="reportAlsoBlock" checked />
                     <span>Also block this person</span>
                 </label>
-                <div class="safety-row">
+                <div class="safety-row confirm-row">
                     <button type="button" id="submitReportBtn" class="tabs-danger-btn">Send report</button>
                     <button type="button" id="cancelReportBtn">Cancel</button>
                 </div>

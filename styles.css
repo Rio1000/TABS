@@ -4015,3 +4015,499 @@ body.payments-enabled .personlist-item[data-status="iOwe"] .pay-request-btn {
   margin: 0;
   padding: 6px 12px;
 }
+
+
+/* =====================================================================
+   Phone + laptop consistency pass
+   -------------------------------------------------------------------
+   One set of sizes for every card, button, input, title and prompt, so a
+   dialog looks the same whichever screen opened it and whether it's on an
+   iPhone or a laptop. Appended last so it wins by source order; where an
+   earlier layer used !important or an id, this matches it.
+
+   Safe areas: the iOS app draws edge-to-edge (viewport-fit=cover), so
+   nothing may sit under the status bar / Dynamic Island at the top or the
+   home indicator at the bottom. env() is 0 on a laptop, so the web layout
+   only gets the plain 12px gutters.
+   ===================================================================== */
+:root {
+  --ui-safe-top: env(safe-area-inset-top, 0px);
+  --ui-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ui-card-w: min(380px, 100%);
+  --ui-card-pad: 24px 20px 20px;
+  --ui-gap: 12px;
+  --ui-btn-h: 48px;
+  --ui-btn-fs: 17px;
+  --ui-btn-fw: 600;
+  --ui-title-fs: 22px;
+  --ui-prompt-fs: 18px;
+  --ui-body-fs: 15px;
+  --ui-input-h: 48px;
+}
+
+/* ---- Modal overlays: keep every card clear of the notch and home bar ---- */
+.modal,
+#customModal {
+  box-sizing: border-box;
+  padding: calc(12px + var(--ui-safe-top)) 12px calc(12px + var(--ui-safe-bottom));
+}
+
+/* ---- Cards: one width, one padding, never taller than the safe screen ---- */
+#loginorsignupbox,
+.login-content,
+#customModal .modal-content,
+.friend-content,
+#ProfileBox,
+#addFriendBox,
+#pendingRequestsBox,
+#editMoneyAdd,
+#editMoneyRemove,
+#editNameBox,
+#editItemBox,
+#add-extra-info-box,
+#editinffoBox,
+#RemovefriendBox,
+#adsBox,
+#delete-account-box,
+#AccountHistoryBox,
+#clearAccountHistoryBox,
+#notificationsBox,
+#notificationSettingsBox,
+#paymentSettingsBox,
+#paymentRequestBox,
+#smsReminderBox,
+.safety-box {
+  box-sizing: border-box;
+  width: var(--ui-card-w);
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  margin: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--ui-gap);
+  padding: var(--ui-card-pad);
+}
+/* About has no title, so its text starts below the corner ✕. */
+#adsBox {
+  padding-top: 60px;
+}
+#loginorsignupbox {
+  padding: 28px 20px 20px;
+}
+/* Tabbed cards (Profile, Friends) keep their tab bar pinned at the top and
+   a steady height, so switching tabs doesn't make the card jump around. */
+#ProfileBox,
+.friend-content {
+  padding-top: 64px;
+  min-height: min(520px, 100%);
+}
+#adsmessages,
+#adsmessages > div {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-gap);
+}
+
+/* ---- Titles and text ---- */
+#loginorsignupbox h2,
+.login-content h2,
+#customModal .modal-content h2,
+#addFriendBox h2,
+#pendingRequestsBox h2,
+#editMoneyAdd h2,
+#editMoneyRemove h2,
+#editNameBox h2,
+#editItemBox h2,
+#add-extra-info-box h2,
+#editinffoBox h2,
+#AccountHistoryBox h2,
+#notificationsBox h2,
+#notificationSettingsBox h2,
+#paymentSettingsBox h2,
+#paymentRequestBox h2,
+#smsReminderBox h2,
+.safety-box h2 {
+  font-size: var(--ui-title-fs);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  padding: 0 40px;
+}
+/* Yes/no questions read the same in every confirm dialog. */
+#delete-account-prompt,
+#removeFriendPrompt,
+#clear-history-prompt,
+#clear-list-prompt {
+  display: block;
+  margin: 4px 0;
+  padding: 0 40px;
+  font-size: var(--ui-prompt-fs);
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(226, 245, 246);
+  text-align: center;
+}
+/* Body copy: regular weight, same size and colour as the other hints. */
+#adsBox .info-text,
+#adsBox #info .info-text {
+  font-size: var(--ui-body-fs);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #cfe8eb;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+.safety-hint,
+#paymentSettingsSubtitle,
+#paymentRequestSubtitle,
+#smsReminderSubtitle {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b9d3d7;
+  margin: 0;
+}
+
+/* ---- Buttons: every text button in a card is the same height, type and
+   width. Colour still comes from the earlier layer (teal / red). ---- */
+#loginbutton,
+#signupbutton,
+#ContinueasGuest,
+.login-buttons button,
+#signup-btn,
+#customModal .modal-content > button:not(.modal-close-x):not(.close-btn),
+#editMoneyBtnAdd,
+#editMoneyBtnRemove,
+#editNameBtn,
+#editItemBtn,
+#add-extra-info,
+#editinffoBtn,
+#addFriendBtn2,
+#PayMyTuition,
+#profile-Accounts > button,
+#markAllReadBtn,
+#clearNotificationsBtn,
+#savePaymentSettings,
+#sendSmsNowBtn,
+#clearAccountHistory,
+.payment-option-btn,
+.safety-box > button:not(.modal-close-x):not(.close-btn),
+.confirm-row button,
+#action-pane-add #add,
+#clearListBtn {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-height: var(--ui-btn-h) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  font-size: var(--ui-btn-fs) !important;
+  font-weight: var(--ui-btn-fw) !important;
+  line-height: 1.2;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+/* Close/Cancel buttons that the earlier layer hides (the corner ✕ replaces
+   them) must stay hidden; only the confirm dialogs' Cancel is shown. */
+.close-btn:not(#close-delete-account):not(#closeRemovefriend):not(#cancelClearHistory) {
+  display: none !important;
+}
+/* Two-button confirmations: action on the left, Cancel on the right, equal
+   widths, on every dialog. */
+.confirm-row {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+}
+.confirm-row button {
+  flex: 1 1 0;
+  width: auto !important;
+}
+/* Single-action rows in the edit dialogs span the card like the rest. */
+.AddOrCancleButtons {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+/* "Continue as Guest" with its note as a quieter second line, instead of
+   three wrapped lines of the same bold type. */
+#ContinueasGuest {
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+#ContinueasGuest .btn-sub {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.login-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-gap);
+}
+#landing-ad {
+  margin-top: 4px !important;
+}
+
+/* ---- Inputs: one boxed style everywhere (the add-tab sheet's) ---- */
+.login-input,
+#editMoneyAddInput,
+#editMoneyRemoveInput,
+#editNameInput,
+#editItemInput,
+#friend-code,
+.payment-handle-row input,
+#extra-info-input,
+#editinffoInput,
+.safety-box select,
+.safety-box textarea,
+#action-pane-add input {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: var(--ui-input-h);
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(80, 202, 211, 0.35) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f1f1f1;
+  font-size: 16px !important; /* 16px stops iOS zooming in on focus */
+  font-family: inherit;
+  box-shadow: none !important;
+}
+#extra-info-input,
+#editinffoInput,
+.safety-box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.login-input::placeholder,
+#editMoneyAddInput::placeholder,
+#editMoneyRemoveInput::placeholder,
+#editNameInput::placeholder,
+#editItemInput::placeholder,
+#friend-code::placeholder,
+.payment-handle-row input::placeholder,
+#extra-info-input::placeholder,
+#editinffoInput::placeholder,
+.safety-box textarea::placeholder {
+  color: #9fc2c6;
+}
+.login-content br,
+.payment-handle-row br {
+  display: none;
+}
+.payment-handle-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+}
+.payment-handle-row label {
+  font-size: 14px;
+  color: #cfe8eb;
+}
+
+/* ---- Corner buttons: Back is the ✕'s twin, top-left, with a real icon ---- */
+#Back-btn,
+#Back-btn2 {
+  left: 12px;
+  right: auto;
+}
+#Back-btn .material-icons,
+#Back-btn2 .material-icons {
+  font-size: 24px;
+}
+
+/* ---- Small icon buttons: one icon font and size for ✓ ✕ ✎ ⋯ ---- */
+.remove-friend-from-list .material-icons,
+.personlist-item .remove-info-btn .material-icons,
+.request-icon-btn .material-icons,
+.add-friend-to-list .material-icons {
+  font-size: 18px;
+  line-height: 1;
+}
+.remove-friend-from-list,
+.personlist-item .remove-info-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+#pendingRequestsList li {
+  gap: 6px;
+}
+#pendingRequestsList li .request-icon-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  min-width: 34px;
+  height: 30px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+/* ---- Adjust Things: the same single column on a laptop as on a phone
+   (the ≥600px grid squeezed the title between buttons). ---- */
+@media screen and (min-width: 600px) {
+  #customModal .modal-content {
+    display: flex;
+    grid-template-columns: none;
+    grid-template-rows: none;
+  }
+  #customModal #add-more-money-btn,
+  #customModal #remove-money-btn,
+  #customModal #add-extra-info-btn,
+  #customModal #edit-name-btn,
+  #customModal #edit-item-btn,
+  #customModal #interest-btn,
+  #customModal #btn-container {
+    grid-area: auto;
+    margin: 0 !important;
+  }
+}
+#customModal #btn-container {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  display: block;
+}
+#customModal .owe-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ui-btn-h);
+  margin: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#customModal .owe-toggle-label {
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---- Profile / Friends tab bars: equal tabs, same type as buttons ---- */
+.topnav,
+#friendCodeBox {
+  box-sizing: border-box;
+  margin: 0;
+  top: 12px;
+  left: 12px;
+  width: calc(100% - 24px - 47px); /* leave room for the corner ✕ */
+  gap: 6px;
+}
+.topnav a,
+#friendCodeBox button:not(.close-btn) {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 39px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+#Profile-info,
+#profile-stats {
+  width: 100%;
+  gap: 14px;
+}
+#Profile-info p,
+#profile-stats > p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+}
+#friend-code-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+#profile-Accounts {
+  margin-top: 0;
+  gap: 10px;
+  width: 100%;
+}
+#friendBox {
+  width: 100%;
+  margin: 0;
+}
+
+/* ---- Empty state: on a laptop the list's panel was drawn as an empty bar
+   under "You don't have any tabs yet" (its only child is the collapsed ad
+   slot). Hide the panel's surface until there's a real row in it. ---- */
+#people-list:not(:has(.personlist-item:not(.ad-box))) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+/* Profile's copy-friend-code button sits next to the code, sized like the
+   other small icon buttons. */
+#friend-code-section {
+  justify-content: flex-start;
+}
+#copy-friend-code {
+  width: 39px !important;
+  height: 39px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px !important;
+}
+#copy-friend-code img {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Bottom dock and list: clear the home indicator ---- */
+#action-dock #buttons {
+  margin-bottom: max(15px, calc(6px + var(--ui-safe-bottom)));
+}
+.personlist {
+  padding-bottom: calc(96px + var(--ui-safe-bottom));
+}
+#action-sheet[data-open="add"],
+#action-sheet[data-open="clear"] {
+  max-height: calc(72vh - var(--ui-safe-top));
+}
+
+/* ---- Side menu: stop above the home indicator ---- */
+.sidenav {
+  max-height: calc(100% - 10px - var(--ui-safe-bottom));
+  padding-bottom: 12px;
+  box-sizing: border-box;
+}
+
