@@ -11,10 +11,9 @@ live before the iOS app goes to review, because the app loads the live site.
 | iOS app | `ios/` (native Swift `WKWebView` wrapper, bundle id `com.tabsonfriends.app`) | Archive in **Xcode on a Mac** → App Store Connect. |
 | Android / legacy app | `mobile/` (Expo) | `eas build --platform android`. Optional for launch. |
 
-Shells: **PowerShell** = your Windows machine. **bash** = a Linux box (the
-GitHub Actions runner, or SPARKSERVER). Nothing in this repo deploys to
-SPARKSERVER today; if you serve or build anything there, add it as its own
-section here.
+Shells: **PowerShell** = your Windows machine (git, Node checks). The Linux
+deploy steps all run on the GitHub Actions runner, so nothing needs to be
+run by hand on a server. TABS is hosted only on GitHub Pages + Firebase.
 
 ---
 
@@ -30,13 +29,16 @@ section here.
 - [ ] **AdMob is still on Google's test IDs** (`ca-app-pub-3940256099942544…`)
       in `ios/TABS/Info.plist` (`GADApplicationIdentifier`) and
       `ios/TABS/WebViewController.swift` (`bannerAdUnitID`). Test ads earn $0.
-- [ ] **No app icon.** `ios/TABS/Assets.xcassets/AppIcon.appiconset` only has
-      `Contents.json`. Add a 1024×1024 PNG; App Store Connect rejects the
-      upload without it.
-- [ ] **Swift packages are not committed.** The Xcode project has no package
-      references, so a fresh checkout does not compile. Add them once (see
-      `ios/README.md` → *Swift packages*) and commit `project.pbxproj` plus
-      `Package.resolved`.
+- [ ] **Push your local Xcode project to GitHub.** The app icon and Swift
+      package setup exist on your Mac but not in the repo yet (GitHub's
+      `AppIconset` has only `Contents.json`, and `project.pbxproj` has no
+      package references). Commit at least:
+      - `ios/TABS/Assets.xcassets/AppIcon.appiconset/` (the 1024×1024 PNG)
+      - `ios/TABS.xcodeproj/project.pbxproj`
+      - `ios/TABS.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+
+      Not `GoogleService-Info.plist`; it's gitignored on purpose. Check with
+      `git status` that it isn't staged.
 
 ## 1. Before anything ships
 
@@ -126,7 +128,7 @@ Remove-Item functions/reminder-messages.json
 
 Build setup:
 
-- [ ] Swift packages added and committed (see §0).
+- [ ] Swift packages added in Xcode, and the local project pushed (see §0).
 - [ ] `GoogleService-Info.plist` for `com.tabsonfriends.app` is in the TABS
       target (it's gitignored, so it only exists on your Mac).
 - [ ] `REVERSED_CLIENT_ID` from that plist matches the URL scheme in
@@ -136,7 +138,7 @@ Build setup:
 - [ ] Real AdMob IDs swapped in (§0); `SKAdNetworkItems` list complete; the
       UMP `DebugSettings` block in `gatherConsentThenLoadAd()` is commented out.
 - [ ] AdMob console: GDPR consent message published for the app.
-- [ ] App icon added (§0).
+- [ ] App icon is in the asset catalog and pushed (§0).
 - [ ] Bump `MARKETING_VERSION` (currently `1.0`) and
       `CURRENT_PROJECT_VERSION` (currently `1`) for every upload after the
       first; App Store Connect rejects a reused build number.
