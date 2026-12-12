@@ -4524,3 +4524,14 @@ body.payments-enabled .personlist-item[data-status="iOwe"] .pay-request-btn {
   box-sizing: border-box;
 }
 
+/* ---- Side menu close ("..."): same height as the menu items under it, with
+   the dots centred (they were clipped at the bottom of a 30px bar). ---- */
+#closeButton {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  /* The dots sit on the text baseline, so lift them to look centred. */
+  padding: 0 10px 18px !important;
+  line-height: 1;
+}
