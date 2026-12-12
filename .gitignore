@@ -1,0 +1,4 @@
+
+# Local Firebase CLI / VS Code extension logs
+.firebase/
+*.log
