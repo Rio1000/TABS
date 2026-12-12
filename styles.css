@@ -4459,9 +4459,22 @@ body.payments-enabled .personlist-item[data-status="iOwe"] .pay-request-btn {
   gap: 10px;
   width: 100%;
 }
+/* The friends list was absolutely positioned with its own padding, so it
+   ran ~20px past the card's right edge and the rows sat right of centre.
+   The card's top padding already clears the Add/Pending tabs, so the list
+   can just flow inside the card at full width. */
 #friendBox {
+  position: static;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
+  padding: 0;
+}
+#friendsList .friend-item {
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 /* ---- Empty state: on a laptop the list's panel was drawn as an empty bar
