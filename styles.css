@@ -4211,7 +4211,9 @@ body.payments-enabled .personlist-item[data-status="iOwe"] .pay-request-btn {
   font-weight: var(--ui-btn-fw) !important;
   line-height: 1.2;
   border-radius: 12px !important;
-  display: flex !important;
+  /* Not !important: JS shows/hides some of these with an inline display
+     (Adjust Things hides +$/-$ or Edit Item depending on the tab). */
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -4534,4 +4536,114 @@ body.payments-enabled .personlist-item[data-status="iOwe"] .pay-request-btn {
   /* The dots sit on the text baseline, so lift them to look centred. */
   padding: 0 10px 18px !important;
   line-height: 1;
+}
+
+/* ---- Interest: a proper card like every other dialog (it was a one-line
+   strip on phones and a window-wide bar on laptops). JS sets an inline
+   height on it to open/close the slider; the card sizes to its content. */
+#interestModal #interest-container {
+  box-sizing: border-box;
+  width: var(--ui-card-w) !important;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 24px 20px 20px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-gap);
+  overflow: visible;
+}
+#interestModal #interestTitle {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0 47px 0 0; /* clear of the corner ✕ */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--ui-btn-fs);
+}
+#interestModal #interestTitleText {
+  margin: 0 auto 0 0;
+  font-size: var(--ui-title-fs);
+  font-weight: 700;
+  color: rgb(226, 245, 246);
+}
+#interestModal #rate {
+  margin: 0;
+  font-size: var(--ui-btn-fs);
+  white-space: nowrap;
+}
+#interestModal #interest-range-container {
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+}
+#interestModal #interestRange {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100%;
+  margin: 0 !important;
+}
+#interestModal #interestSelect {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ui-input-h);
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(80, 202, 211, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f1f1;
+  font-size: 16px;
+}
+#interestModal > .close-btn {
+  display: none !important;
+}
+
+/* ---- Short phones (iPhone SE in Safari): tighter cards so Signup fits ---- */
+@media screen and (max-height: 700px) {
+  :root {
+    --ui-gap: 8px;
+    --ui-btn-h: 44px;
+    --ui-input-h: 44px;
+  }
+  .login-content {
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+  .login-content .legal-consent {
+    margin: 0;
+  }
+}
+
+/* ---- iOS Safari can make the page taller than the visible area; a centred
+   column then spills upward under the logo and title. "safe" falls back to
+   top-aligning when it would overflow. ---- */
+html,
+body,
+.container {
+  justify-content: safe center;
+}
+
+/* ---- Landscape phones in Safari: keep clear of the notch side ---- */
+.modal,
+#customModal {
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+}
+.Logo {
+  left: calc(10px + env(safe-area-inset-left, 0px));
+}
+.open-btn,
+.sidenav {
+  right: env(safe-area-inset-right, 0px);
+}
+#action-dock {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
