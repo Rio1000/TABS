@@ -176,4 +176,35 @@
     margin-right: 0;
   }
 }
+/* Consistency pass: the check / ! icon was a flex item that shrank when a
+   long message wrapped, so two toasts showed two different icon sizes. And
+   Toastify's own heavy "✖" glyph is redrawn as the app's ✕, in the toast's
+   own white, so it matches the corner ✕ on every dialog. */
+.toastify::before {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+.toastify .toast-close,
+.toastify-success .toast-close,
+.toastify-error .toast-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0 0 0 4px;
+  font-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.toastify .toast-close::before {
+  content: "\2715";
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
 /*# sourceMappingURL=/sm/cb4335d1b03e933ed85cb59fffa60cf51f07567ed09831438c60f59afd166464.map */

@@ -2618,7 +2618,7 @@ function createExtraInfoElement(container, text, animate = false) {
   });
 
   const removeExtraBtn = document.createElement("button");
-  removeExtraBtn.textContent = "x";
+  removeExtraBtn.innerHTML = '<span class="material-icons" aria-hidden="true">close</span>';
   removeExtraBtn.classList.add("remove-info-btn");
   removeExtraBtn.setAttribute("aria-label", `Remove note: ${text}`);
   removeExtraBtn.title = "Remove note";
@@ -2994,7 +2994,7 @@ async function populateFriendsList() {
 
         // Create a remove button (✖️)
         let removeButton = document.createElement("button");
-        removeButton.textContent = "X";
+        removeButton.innerHTML = '<span class="material-icons" aria-hidden="true">close</span>';
         removeButton.classList.add("remove-friend-from-list");
         removeButton.setAttribute("aria-label", `Remove ${friendData.firstName} ${friendData.lastName} from friends`);
         removeButton.title = "Remove friend";
@@ -3198,13 +3198,15 @@ async function loadFriendRequests() {
         openUserActions({ uid: id, firstName: req.firstName, lastName: req.lastName });
 
       const acceptBtn = document.createElement("button");
-      acceptBtn.textContent = "✔️";
+      acceptBtn.classList.add("request-icon-btn", "accept");
+      acceptBtn.innerHTML = '<span class="material-icons" aria-hidden="true">check</span>';
       acceptBtn.setAttribute("aria-label", `Accept ${req.firstName}'s friend request`);
       acceptBtn.title = "Accept";
       acceptBtn.onclick = () => approveFriendRequest(id, req);
 
       const rejectBtn = document.createElement("button");
-      rejectBtn.textContent = "❌";
+      rejectBtn.classList.add("request-icon-btn", "decline");
+      rejectBtn.innerHTML = '<span class="material-icons" aria-hidden="true">close</span>';
       rejectBtn.setAttribute("aria-label", `Reject ${req.firstName}'s friend request`);
       rejectBtn.title = "Reject";
       rejectBtn.onclick = async () => {

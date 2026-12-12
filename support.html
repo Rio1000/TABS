@@ -46,6 +46,24 @@
 
         /* Fixed gradient layer: background-attachment: fixed is ignored by iOS
            Safari / WKWebView, so the site's gradient lives on its own layer. */
+        /* In the iPhone app and home-screen web app the page runs under the
+           status bar / Dynamic Island. Without this, text scrolled up sat
+           behind the clock and battery. A blurred strip the height of the
+           top inset keeps them readable (0px tall on a laptop). */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: env(safe-area-inset-top, 0px);
+            z-index: 10;
+            background: rgba(7, 26, 31, 0.78);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            pointer-events: none;
+        }
+
         body::before {
             content: "";
             position: fixed;
@@ -161,7 +179,9 @@
             background: var(--brand);
             color: #06210a;
             font-weight: 700;
-            font-size: 18px;
+            /* Small enough that the address fits on one line on a phone
+               instead of breaking as "support@tabsonfriends.co / m". */
+            font-size: clamp(15px, 4.2vw, 18px);
             text-decoration: none;
             overflow-wrap: anywhere;
         }
